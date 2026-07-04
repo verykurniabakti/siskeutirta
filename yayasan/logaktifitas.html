@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Audit Trail – Yayasan Tirta Dharma</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: #f4f5f7; color: #1f2933; }
+
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar { width: 260px; background: #020617; color: #e5e7eb; padding: 20px; }
+  .menu a { display: block; padding: 8px 10px; color: #d1d5db; text-decoration: none; border-radius: 6px; margin-bottom: 6px; }
+  .menu a.active, .menu a:hover { background: #111827; color: #fff; }
+
+  .main { flex: 1; padding: 24px 32px; }
+  .panel { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+  .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi-box { background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb; }
+  .kpi-label { font-size: 0.8rem; color: #6b7280; }
+  .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+  .filter-row { display: flex; gap: 12px; margin-bottom: 12px; }
+  select, input { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.8rem; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.8rem; }
+  th, td { border-bottom: 1px solid #e5e7eb; padding: 6px; }
+  th { background: #f1f5f9; }
+
+  .alert-item { margin-bottom: 4px; font-size: 0.8rem; }
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>Yayasan Tirta Dharma</h2>
+    <nav class="menu">
+      <a href="yayasan_dashboard_overview.html">Overview</a>
+      <a href="yayasan_konsolidasi.html">Konsolidasi</a>
+      <a href="yayasan_universitas.html">Universitas</a>
+      <a href="yayasan_lsp.html">LSP Akatirta</a>
+      <a href="yayasan_admin.html">Admin Yayasan</a>
+      <a href="yayasan_api.html">Integrasi API</a>
+      <a href="yayasan_audit.html" class="active">Audit Trail</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <h1>Audit Trail Yayasan Tirta Dharma</h1>
+    <p>Rekam jejak aktivitas sistem lintas unit.</p>
+
+    <!-- KPI -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>KPI Audit</h2>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Total Aktivitas</div>
+          <div class="kpi-value">1.284</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Aktivitas Kritis</div>
+          <div class="kpi-value">42</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Aktivitas Gagal</div>
+          <div class="kpi-value">8</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Sinkronisasi API</div>
+          <div class="kpi-value">100%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Filter Audit</h2>
+      </div>
+
+      <div class="filter-row">
+        <select>
+          <option>Semua Unit</option>
+          <option>Universitas</option>
+          <option>LSP Akatirta</option>
+          <option>Unit Lain</option>
+        </select>
+
+        <select>
+          <option>Semua Aktivitas</option>
+          <option>Pendapatan</option>
+          <option>Pengeluaran</option>
+          <option>API Callback</option>
+          <option>Login</option>
+          <option>Perubahan Data</option>
+        </select>
+
+        <select>
+          <option>Semua Status</option>
+          <option>Berhasil</option>
+          <option>Gagal</option>
+          <option>Kritis</option>
+        </select>
+
+        <input type="date">
+        <input type="date">
+      </div>
+    </section>
+
+    <!-- TABEL AUDIT -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Log Aktivitas</h2>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>User / Sistem</th>
+            <th>Unit</th>
+            <th>Aktivitas</th>
+            <th>Detail</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="audit-table"></tbody>
+      </table>
+    </section>
+
+    <!-- PANEL KRITIS -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Aktivitas Kritis</h2>
+      </div>
+
+      <div class="alert-item">🟠 Pengeluaran > Rp 50.000.000 (Universitas)</div>
+      <div class="alert-item">🟠 Perubahan data laporan LSP</div>
+      <div class="alert-item">🟡 API Key diregenerasi</div>
+      <div class="alert-item">🔴 Callback gateway gagal 2x</div>
+    </section>
+
+    <!-- PANEL INTEGRITAS -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Integritas Sistem</h2>
+      </div>
+
+      <div class="alert-item">🟢 API Universitas: Normal</div>
+      <div class="alert-item">🟢 API LSP: Normal</div>
+      <div class="alert-item">🟡 API Unit Lain: Delay 1–2 menit</div>
+      <div class="alert-item">🟢 Callback Gateway: Stabil</div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  function initAudit() {
+    const logs = [
+      { time: "2026-03-10 09:12", user: "system", unit: "LSP", act: "API Callback", detail: "payment.paid TX001", status: "Berhasil" },
+      { time: "2026-03-10 08:55", user: "admin_lsp", unit: "LSP", act: "Input Pengeluaran", detail: "Honor asesor", status: "Berhasil" },
+      { time: "2026-03-09 14:22", user: "system", unit: "Universitas", act: "Sinkronisasi", detail: "Pendapatan akademik", status: "Berhasil" },
+      { time: "2026-03-09 13:10", user: "admin_univ", unit: "Universitas", act: "Perubahan Data", detail: "Edit laporan fakultas", status: "Kritis" }
+    ];
+
+    const tbody = document.getElementById("audit-table");
+    logs.forEach(l => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${l.time}</td>
+        <td>${l.user}</td>
+        <td>${l.unit}</td>
+        <td>${l.act}</td>
+        <td>${l.detail}</td>
+        <td>${l.status}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  initAudit();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laporan Keuangan Universitas</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #111827; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #1f2937; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.05rem; font-weight: 600; }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f9fafb; font-weight: 600; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+    }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 140px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+
+    .note-list { font-size: 0.8rem; margin-left: 16px; line-height: 1.5; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Universitas</h2>
+        <p>e-Budgeting & Keuangan</p>
+      </div>
+
+      <nav class="menu">
+        <a href="rektor.html">Rektor Dashboard</a>
+        <a href="rka_universitas.html">Rencana Anggaran Tahunan</a>
+        <a href="monitoring_audit.html">Monitoring & Audit Internal</a>
+        <a href="laporan_keuangan.html" class="active">Laporan Keuangan</a>
+
+        <div style="margin-top:16px; font-size:0.75rem; text-transform:uppercase; color:#9ca3af;">Modul Operasional</div>
+        <a href="dashboard.html">Dashboard Universitas</a>
+        <a href="pembayaran.html">Pembayaran Mahasiswa</a>
+        <a href="anggaran.html">Anggaran Fakultas/Prodi</a>
+        <a href="pengeluaran.html">Pengeluaran Unit</a>
+        <a href="aset.html">Aset & Penyusutan</a>
+        <a href="penelitian.html">Penelitian & Hibah</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Laporan Keuangan Universitas</h1>
+        <span class="caption">Laporan formal untuk pimpinan & yayasan (simulasi)</span>
+      </header>
+
+      <!-- KPI RINGKASAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Ringkasan Keuangan Tahun Berjalan</h2>
+          <span class="caption">Data simulasi konsolidasi</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pendapatan</div>
+            <div id="kpi-pendapatan" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Belanja Operasional</div>
+            <div id="kpi-operasional" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Belanja Investasi</div>
+            <div id="kpi-investasi" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Surplus / Defisit</div>
+            <div id="kpi-surplus" class="kpi-value">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAPORAN LABA RUGI & ARUS KAS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Laporan Aktivitas (Laba Rugi) & Arus Kas</h2>
+          <span class="caption">Format ringkas untuk presentasi</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Laba Rugi -->
+          <div>
+            <h4 style="font-size:0.85rem; margin-bottom:4px;">Laporan Aktivitas (Laba Rugi)</h4>
+            <table class="table" id="table-labarugi">
+              <thead>
+                <tr>
+                  <th>Uraian</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- Arus Kas -->
+          <div>
+            <h4 style="font-size:0.85rem; margin-bottom:4px;">Laporan Arus Kas</h4>
+            <table class="table" id="table-aruskas">
+              <thead>
+                <tr>
+                  <th>Uraian</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- NERACA -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Neraca Keuangan Universitas</h2>
+          <span class="caption">Aset • Kewajiban • Ekuitas</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="font-size:0.85rem; margin-bottom:4px;">Aset</h4>
+            <table class="table" id="table-aset">
+              <thead>
+                <tr>
+                  <th>Uraian</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div>
+            <h4 style="font-size:0.85rem; margin-bottom:4px;">Kewajiban & Ekuitas</h4>
+            <table class="table" id="table-kewajiban">
+              <thead>
+                <tr>
+                  <th>Uraian</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RINGKASAN PER FAKULTAS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Ringkasan Keuangan per Fakultas</h2>
+          <span class="caption">Pendapatan • Belanja • Surplus/Defisit</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fakultas</th>
+              <th>Pendapatan</th>
+              <th>Belanja Operasional</th>
+              <th>Belanja Investasi</th>
+              <th>Surplus / Defisit</th>
+            </tr>
+          </thead>
+          <tbody id="table-fakultas"></tbody>
+        </table>
+      </section>
+
+      <!-- GRAFIK KOMPOSISI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Komposisi Pendapatan & Belanja</h2>
+          <span class="caption">Untuk kebutuhan visual presentasi</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="font-size:0.85rem; margin-bottom:4px;">Komposisi Pendapatan</h4>
+            <div id="chart-pendapatan" class="chart"></div>
+          </div>
+          <div>
+            <h4 style="font-size:0.85rem; margin-bottom:4px;">Komposisi Belanja</h4>
+            <div id="chart-belanja" class="chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATATAN & OPINI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Catatan & Ringkasan Naratif</h2>
+          <span class="caption">Statis, untuk laporan formal</span>
+        </div>
+
+        <ul class="note-list">
+          <li>Pendapatan utama universitas masih didominasi oleh pembayaran mahasiswa dan dana hibah (simulasi).</li>
+          <li>Belanja operasional terbesar berada pada gaji, utilitas, dan kegiatan akademik (simulasi).</li>
+          <li>Belanja investasi difokuskan pada pengembangan laboratorium dan infrastruktur digital (simulasi).</li>
+          <li>Secara keseluruhan, universitas berada pada posisi <strong>surplus</strong> dengan tingkat risiko keuangan yang terkendali (simulasi).</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function initLaporanKeuangan() {
+      // ============================
+      // DATA DUMMY
+      // ============================
+      const dataFakultas = [
+        { nama: "FST", pendapatan: 1300000000, operasional: 800000000, investasi: 250000000 },
+        { nama: "FEB", pendapatan: 1000000000, operasional: 650000000, investasi: 150000000 },
+        { nama: "FISIP", pendapatan: 750000000, operasional: 500000000, investasi: 100000000 },
+        { nama: "FT", pendapatan: 1150000000, operasional: 780000000, investasi: 220000000 },
+        { nama: "FK", pendapatan: 1050000000, operasional: 720000000, investasi: 200000000 }
+      ];
+
+      const pendapatanDetail = [
+        { uraian: "Pembayaran Mahasiswa", nominal: 4200000000 },
+        { uraian: "Dana Hibah Penelitian", nominal: 500000000 },
+        { uraian: "Kerjasama & Jasa Lainnya", nominal: 350000000 }
+      ];
+
+      const belanjaOperasionalDetail = [
+        { uraian: "Gaji & Tunjangan", nominal: 2200000000 },
+        { uraian: "Utilitas & Operasional", nominal: 650000000 },
+        { uraian: "Kegiatan Akademik", nominal: 500000000 }
+      ];
+
+      const belanjaInvestasiDetail = [
+        { uraian: "Pengadaan Aset Tetap", nominal: 900000000 },
+        { uraian: "Pengembangan Infrastruktur Digital", nominal: 300000000 }
+      ];
+
+      const arusKasDetail = [
+        { uraian: "Kas dari Aktivitas Operasi", nominal: 1200000000 },
+        { uraian: "Kas dari Aktivitas Investasi", nominal: -600000000 },
+        { uraian: "Kas dari Aktivitas Pendanaan", nominal: 200000000 },
+        { uraian: "Kenaikan (Penurunan) Kas Bersih", nominal: 800000000 }
+      ];
+
+      const asetDetail = [
+        { uraian: "Kas & Setara Kas", nominal: 1500000000 },
+        { uraian: "Piutang", nominal: 400000000 },
+        { uraian: "Aset Tetap (Nilai Buku)", nominal: 6500000000 }
+      ];
+
+      const kewajibanDetail = [
+        { uraian: "Kewajiban Jangka Pendek", nominal: 900000000 },
+        { uraian: "Kewajiban Jangka Panjang", nominal: 1200000000 },
+        { uraian: "Ekuitas / Dana Bersih", nominal: 6350000000 }
+      ];
+
+      // ============================
+      // HITUNG KPI
+      // ============================
+      const totalPendapatan = dataFakultas.reduce((a, b) => a + b.pendapatan, 0);
+      const totalOperasional = dataFakultas.reduce((a, b) => a + b.operasional, 0);
+      const totalInvestasi = dataFakultas.reduce((a, b) => a + b.investasi, 0);
+      const totalSurplus = totalPendapatan - (totalOperasional + totalInvestasi);
+
+      document.getElementById("kpi-pendapatan").textContent =
+        "Rp " + totalPendapatan.toLocaleString("id-ID");
+      document.getElementById("kpi-operasional").textContent =
+        "Rp " + totalOperasional.toLocaleString("id-ID");
+      document.getElementById("kpi-investasi").textContent =
+        "Rp " + totalInvestasi.toLocaleString("id-ID");
+      document.getElementById("kpi-surplus").textContent =
+        "Rp " + totalSurplus.toLocaleString("id-ID");
+
+      // ============================
+      // LABA RUGI
+      // ============================
+      const tbodyLR = document.querySelector("#table-labarugi tbody");
+      pendapatanDetail.forEach(p => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p.uraian}</td>
+          <td>Rp ${p.nominal.toLocaleString("id-ID")}</td>
+        `;
+        tbodyLR.appendChild(tr);
+      });
+
+      const totalPendapatanLR = pendapatanDetail.reduce((a, b) => a + b.nominal, 0);
+      const totalBelanjaLR = belanjaOperasionalDetail.reduce((a, b) => a + b.nominal, 0) +
+                             belanjaInvestasiDetail.reduce((a, b) => a + b.nominal, 0);
+      const surplusLR = totalPendapatanLR - totalBelanjaLR;
+
+      const trTotalPend = document.createElement("tr");
+      trTotalPend.innerHTML = `
+        <td><strong>Total Pendapatan</strong></td>
+        <td><strong>Rp ${totalPendapatanLR.toLocaleString("id-ID")}</strong></td>
+      `;
+      tbodyLR.appendChild(trTotalPend);
+
+      const trTotalBelanja = document.createElement("tr");
+      trTotalBelanja.innerHTML = `
+        <td><strong>Total Belanja</strong></td>
+        <td><strong>Rp ${totalBelanjaLR.toLocaleString("id-ID")}</strong></td>
+      `;
+      tbodyLR.appendChild(trTotalBelanja);
+
+      const trSurplus = document.createElement("tr");
+      trSurplus.innerHTML = `
+        <td><strong>Surplus / Defisit</strong></td>
+        <td style="color:${surplusLR >= 0 ? "#16a34a" : "#dc2626"};">
+          <strong>Rp ${surplusLR.toLocaleString("id-ID")}</strong>
+        </td>
+      `;
+      tbodyLR.appendChild(trSurplus);
+
+      // ============================
+      // ARUS KAS
+      // ============================
+      const tbodyAK = document.querySelector("#table-aruskas tbody");
+      arusKasDetail.forEach(a => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${a.uraian}</td>
+          <td style="color:${a.nominal >= 0 ? "#111827" : "#dc2626"};">
+            Rp ${a.nominal.toLocaleString("id-ID")}
+          </td>
+        `;
+        tbodyAK.appendChild(tr);
+      });
+
+      // ============================
+      // NERACA: ASET
+      // ============================
+      const tbodyAset = document.querySelector("#table-aset tbody");
+      asetDetail.forEach(a => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${a.uraian}</td>
+          <td>Rp ${a.nominal.toLocaleString("id-ID")}</td>
+        `;
+        tbodyAset.appendChild(tr);
+      });
+
+      // NERACA: KEWAJIBAN & EKUITAS
+      const tbodyKew = document.querySelector("#table-kewajiban tbody");
+      kewajibanDetail.forEach(k => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${k.uraian}</td>
+          <td>Rp ${k.nominal.toLocaleString("id-ID")}</td>
+        `;
+        tbodyKew.appendChild(tr);
+      });
+
+      // ============================
+      // RINGKASAN PER FAKULTAS
+      // ============================
+      const tbodyFak = document.getElementById("table-fakultas");
+      dataFakultas.forEach(f => {
+        const surplus = f.pendapatan - (f.operasional + f.investasi);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${f.nama}</td>
+          <td>Rp ${f.pendapatan.toLocaleString("id-ID")}</td>
+          <td>Rp ${f.operasional.toLocaleString("id-ID")}</td>
+          <td>Rp ${f.investasi.toLocaleString("id-ID")}</td>
+          <td style="color:${surplus >= 0 ? "#16a34a" : "#dc2626"};">
+            Rp ${surplus.toLocaleString("id-ID")}
+          </td>
+        `;
+        tbodyFak.appendChild(tr);
+      });
+
+      // ============================
+      // GRAFIK KOMPOSISI PENDAPATAN
+      // ============================
+      const chartPendapatan = document.getElementById("chart-pendapatan");
+      const totalPendapatanDetail = pendapatanDetail.reduce((a, b) => a + b.nominal, 0);
+      pendapatanDetail.forEach(p => {
+        const persen = Math.round((p.nominal / totalPendapatanDetail) * 100);
+        const row = document.createElement("div");
+        row.className = "chart-row";
+        row.innerHTML = `
+          <div class="chart-label">${p.uraian}</div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="width:${persen}%;"></div>
+          </div>
+          <div style="width:40px; text-align:right;">${persen}%</div>
+        `;
+        chartPendapatan.appendChild(row);
+      });
+
+      // ============================
+      // GRAFIK KOMPOSISI BELANJA
+      // ============================
+      const chartBelanja = document.getElementById("chart-belanja");
+      const belanjaAll = [
+        ...belanjaOperasionalDetail.map(b => ({ ...b, jenis: "Operasional" })),
+        ...belanjaInvestasiDetail.map(b => ({ ...b, jenis: "Investasi" }))
+      ];
+      const totalBelanjaAll = belanjaAll.reduce((a, b) => a + b.nominal, 0);
+
+      belanjaAll.forEach(b => {
+        const persen = Math.round((b.nominal / totalBelanjaAll) * 100);
+        const row = document.createElement("div");
+        row.className = "chart-row";
+        row.innerHTML = `
+          <div class="chart-label">${b.uraian}</div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="width:${persen}%; background:${b.jenis === "Operasional" ? "#2563eb" : "#10b981"};"></div>
+          </div>
+          <div style="width:40px; text-align:right;">${persen}%</div>
+        `;
+        chartBelanja.appendChild(row);
+      });
+    }
+
+    initLaporanKeuangan();
+  </script>
+
+</body>
+</html>

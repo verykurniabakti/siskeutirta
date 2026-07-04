@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aset & Penyusutan</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #111827; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #1f2937; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+
+    .input { padding: 8px 10px; border-radius: 6px; border: 1px solid #d1d5db; flex: 1; }
+    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-secondary { background: #6b7280; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-small { background: #4b5563; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .table th, .table td { padding: 8px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f9fafb; font-weight: 600; }
+
+    /* Modal */
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+             background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; }
+    .modal-content { background: #fff; padding: 24px; border-radius: 10px; width: 380px; }
+    .modal-content h2 { margin-bottom: 12px; }
+    .modal-content p { margin-bottom: 8px; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Universitas</h2>
+        <p>e-Budgeting & Keuangan</p>
+      </div>
+
+      <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="pembayaran.html">Pembayaran Mahasiswa</a>
+        <a href="anggaran.html">Anggaran Fakultas/Prodi</a>
+        <a href="pengeluaran.html">Pengeluaran Unit</a>
+        <a href="aset.html" class="active">Aset & Penyusutan</a>
+        <a href="penelitian.html">Penelitian & Hibah</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Aset & Penyusutan</h1>
+        <span class="caption">Input • Penyusutan • Bukti Aset</span>
+      </header>
+
+      <!-- FORM -->
+      <section class="panel">
+        <div class="panel-header"><h2>Input Aset Baru</h2></div>
+
+        <div style="display:flex; gap:16px; margin-bottom:12px;">
+          <input id="input-nama" class="input" placeholder="Nama Aset">
+          <input id="input-unit" class="input" placeholder="Unit / Fakultas">
+          <input id="input-harga" class="input" placeholder="Harga Perolehan (Rp)">
+          <input id="input-umur" class="input" placeholder="Umur Ekonomis (tahun)">
+        </div>
+
+        <div style="display:flex; gap:16px; align-items:center;">
+          <label class="btn-secondary">
+            Unggah Dokumen Aset
+            <input type="file" id="upload-dokumen" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+          </label>
+
+          <span id="upload-status" class="caption"></span>
+
+          <button id="btn-tambah" class="btn-primary">Tambah Aset</button>
+        </div>
+      </section>
+
+      <!-- TABLE -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Daftar Aset & Penyusutan</h2>
+          <span class="caption">Data simulasi</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Nama Aset</th>
+              <th>Unit</th>
+              <th>Harga</th>
+              <th>Umur</th>
+              <th>Penyusutan / Tahun</th>
+              <th>Dokumen</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-aset"></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL DETAIL -->
+  <div id="modal-detail" class="modal">
+    <div class="modal-content">
+      <h2>Detail Aset</h2>
+      <p><strong>Nama Aset:</strong> <span id="detail-nama"></span></p>
+      <p><strong>Unit:</strong> <span id="detail-unit"></span></p>
+      <p><strong>Harga:</strong> <span id="detail-harga"></span></p>
+      <p><strong>Umur Ekonomis:</strong> <span id="detail-umur"></span></p>
+      <p><strong>Penyusutan / Tahun:</strong> <span id="detail-susut"></span></p>
+      <p><strong>Dokumen:</strong> <span id="detail-dokumen"></span></p>
+      <button id="close-modal" class="btn-primary">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+function initAset() {
+
+  // ============================
+  // DATA DUMMY
+  // ============================
+  window.dataAset = [
+    { nama: "Komputer Lab", unit: "Fakultas Sains & Teknologi", harga: 15000000, umur: 5, dokumen: "komputer_lab.pdf" },
+    { nama: "AC Ruang Dekan", unit: "Fakultas Ekonomi & Bisnis", harga: 6000000, umur: 4, dokumen: "ac_dekan.jpg" },
+    { nama: "Mesin Bengkel", unit: "Fakultas Teknik", harga: 45000000, umur: 7, dokumen: "mesin_bengkel.pdf" },
+    { nama: "Kursi Auditorium", unit: "FISIP", harga: 12000000, umur: 6, dokumen: "kursi_auditorium.jpg" }
+  ];
+
+  const tbody = document.getElementById("table-aset");
+
+  // ============================
+  // RENDER TABEL
+  // ============================
+  window.renderAset = function () {
+    tbody.innerHTML = "";
+    window.dataAset.forEach((d, i) => {
+      const susut = Math.round(d.harga / d.umur);
+
+      tbody.innerHTML += `
+        <tr>
+          <td>${d.nama}</td>
+          <td>${d.unit}</td>
+          <td>Rp ${d.harga.toLocaleString("id-ID")}</td>
+          <td>${d.umur} tahun</td>
+          <td>Rp ${susut.toLocaleString("id-ID")}</td>
+          <td>${d.dokumen}</td>
+          <td>
+            <button class="btn-small" onclick="detailAset(${i})">Detail</button>
+            <button class="btn-small" onclick="hapusAset(${i})" style="background:#dc2626;">Hapus</button>
+            <button class="btn-small" onclick="cetakAset(${i})" style="background:#059669;">Cetak</button>
+          </td>
+        </tr>
+      `;
+    });
+  };
+
+  renderAset();
+
+  // ============================
+  // TAMBAH ASET
+  // ============================
+  document.getElementById("btn-tambah").onclick = () => {
+    const nama = document.getElementById("input-nama").value;
+    const unit = document.getElementById("input-unit").value;
+    const harga = parseInt(document.getElementById("input-harga").value);
+    const umur = parseInt(document.getElementById("input-umur").value);
+    const dokumen = document.getElementById("upload-dokumen").files[0];
+
+    if (!nama || !unit || !harga || !umur || !dokumen) {
+      alert("Lengkapi semua field dan unggah dokumen.");
+      return;
+    }
+
+    window.dataAset.push({
+      nama,
+      unit,
+      harga,
+      umur,
+      dokumen: dokumen.name
+    });
+
+    renderAset();
+  };
+
+  // ============================
+  // MODAL DETAIL
+  // ============================
+  window.detailAset = i => {
+    const d = window.dataAset[i];
+    const susut = Math.round(d.harga / d.umur);
+
+    document.getElementById("detail-nama").textContent = d.nama;
+    document.getElementById("detail-unit").textContent = d.unit;
+    document.getElementById("detail-harga").textContent = "Rp " + d.harga.toLocaleString("id-ID");
+    document.getElementById("detail-umur").textContent = d.umur + " tahun";
+    document.getElementById("detail-susut").textContent = "Rp " + susut.toLocaleString("id-ID");
+    document.getElementById("detail-dokumen").textContent = d.dokumen;
+
+    document.getElementById("modal-detail").style.display = "flex";
+  };
+
+  document.getElementById("close-modal").onclick = () =>
+    document.getElementById("modal-detail").style.display = "none";
+
+  // ============================
+  // HAPUS
+  // ============================
+  window.hapusAset = i => {
+    if (confirm("Hapus aset ini?")) {
+      window.dataAset.splice(i, 1);
+      renderAset();
+    }
+  };
+
+  // ============================
+  // CETAK
+  // ============================
+  window.cetakAset = i => {
+    const d = window.dataAset[i];
+    alert(`Mencetak dokumen aset:\n\n${d.nama}\n${d.unit}\nRp ${d.harga.toLocaleString("id-ID")}`);
+  };
+
+  // ============================
+  // UPLOAD DOKUMEN
+  // ============================
+  document.getElementById("upload-dokumen").onchange = () => {
+    const f = document.getElementById("upload-dokumen").files[0];
+    document.getElementById("upload-status").textContent =
+      `Dokumen "${f.name}" siap diunggah.`;
+    document.getElementById("upload-status").style.color = "#16a34a";
+  };
+}
+
+initAset();
+  </script>
+
+</body>
+</html>

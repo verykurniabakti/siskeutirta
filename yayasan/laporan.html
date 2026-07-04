@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Konsolidasi Yayasan Akatirta – PDF</title>
+
+<style>
+  @page { margin: 20mm; }
+  body { font-family: system-ui, sans-serif; color: #1f2933; }
+
+  h1, h2, h3 { margin-bottom: 6px; }
+  .section { margin-bottom: 24px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .kpi-box {
+    border: 1px solid #d1d5db;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #f9fafb;
+  }
+  .kpi-label { font-size: 0.8rem; color: #6b7280; }
+  .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.8rem; }
+  th, td { border: 1px solid #d1d5db; padding: 6px; }
+  th { background: #f1f5f9; }
+
+  .chart-row { display: flex; align-items: center; margin-bottom: 6px; }
+  .chart-label { width: 160px; }
+  .chart-bar-wrap { flex: 1; background: #e5e7eb; height: 10px; border-radius: 999px; overflow: hidden; }
+  .chart-bar { height: 10px; background: #0ea5e9; border-radius: 999px; }
+</style>
+</head>
+
+<body>
+
+<h1>Laporan Konsolidasi Yayasan Akatirta</h1>
+<p>Periode: Januari – Desember 2026</p>
+
+<div class="section">
+  <h2>Ringkasan Eksekutif</h2>
+  <p>Laporan ini menyajikan kondisi keuangan konsolidasi Yayasan Akatirta yang terdiri dari Universitas, LSP Akatirta, dan Unit Bisnis Lain.</p>
+</div>
+
+<div class="section">
+  <h2>KPI Konsolidasi</h2>
+  <div class="kpi-grid">
+    <div class="kpi-box">
+      <div class="kpi-label">Pendapatan Konsolidasi</div>
+      <div class="kpi-value">Rp 12.400.000.000</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Pengeluaran Konsolidasi</div>
+      <div class="kpi-value">Rp 8.700.000.000</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Laba/Rugi Yayasan</div>
+      <div class="kpi-value">Rp 3.700.000.000</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Pendapatan per Unit</h2>
+  <div class="chart-row">
+    <div class="chart-label">Universitas</div>
+    <div class="chart-bar-wrap"><div class="chart-bar" style="width:78%;"></div></div>
+  </div>
+  <div class="chart-row">
+    <div class="chart-label">LSP Akatirta</div>
+    <div class="chart-bar-wrap"><div class="chart-bar" style="width:10%;"></div></div>
+  </div>
+  <div class="chart-row">
+    <div class="chart-label">Unit Lain</div>
+    <div class="chart-bar-wrap"><div class="chart-bar" style="width:12%;"></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Laporan Konsolidasi per Unit</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Unit</th>
+        <th>Pendapatan</th>
+        <th>Pengeluaran</th>
+        <th>Laba/Rugi</th>
+        <th>Kontribusi (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Universitas</td>
+        <td>Rp 9.800.000.000</td>
+        <td>Rp 7.100.000.000</td>
+        <td>Rp 2.700.000.000</td>
+        <td>78%</td>
+      </tr>
+      <tr>
+        <td>LSP Akatirta</td>
+        <td>Rp 1.280.000.000</td>
+        <td>Rp 740.000.000</td>
+        <td>Rp 540.000.000</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>Unit Lain</td>
+        <td>Rp 1.320.000.000</td>
+        <td>Rp 860.000.000</td>
+        <td>Rp 460.000.000</td>
+        <td>12%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Catatan Tambahan</h2>
+  <p>Semua data bersifat simulasi dan dapat disesuaikan dengan data aktual dari sistem keuangan masing-masing unit.</p>
+</div>
+
+</body>
+</html>

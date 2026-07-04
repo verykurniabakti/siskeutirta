@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monitoring & Audit Internal</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #111827; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #1f2937; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 120px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f9fafb; font-weight: 600; }
+
+    .alert-item { margin-bottom: 4px; font-size: 0.8rem; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Universitas</h2>
+        <p>e-Budgeting & Keuangan</p>
+      </div>
+
+      <nav class="menu">
+        <a href="rektor.html">Rektor Dashboard</a>
+        <a href="rka_universitas.html">Rencana Anggaran Tahunan</a>
+        <a href="monitoring_audit.html" class="active">Monitoring & Audit Internal</a>
+
+        <div style="margin-top:16px; font-size:0.75rem; text-transform:uppercase; color:#9ca3af;">Modul Operasional</div>
+        <a href="dashboard.html">Dashboard Universitas</a>
+        <a href="pembayaran.html">Pembayaran Mahasiswa</a>
+        <a href="anggaran.html">Anggaran Fakultas/Prodi</a>
+        <a href="pengeluaran.html">Pengeluaran Unit</a>
+        <a href="aset.html">Aset & Penyusutan</a>
+        <a href="penelitian.html">Penelitian & Hibah</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Monitoring & Audit Internal</h1>
+        <span class="caption">Audit • Log Aktivitas • Risiko • Kepatuhan</span>
+      </header>
+
+      <!-- KPI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>KPI Audit & Monitoring</h2>
+          <span class="caption">Data simulasi</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Log Aktivitas</div>
+            <div id="kpi-log" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Perubahan Anggaran</div>
+            <div id="kpi-perubahan" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Temuan Audit</div>
+            <div id="kpi-temuan" class="kpi-value">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RISIKO -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Grafik Risiko Keuangan Fakultas</h2>
+          <span class="caption">Tinggi • Sedang • Rendah</span>
+        </div>
+        <div id="chart-risiko" class="chart"></div>
+      </section>
+
+      <!-- LOG AKTIVITAS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Log Aktivitas Keuangan</h2>
+          <span class="caption">Riwayat aktivitas pengguna</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>User</th>
+              <th>Modul</th>
+              <th>Aktivitas</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="table-log"></tbody>
+        </table>
+      </section>
+
+      <!-- PERUBAHAN ANGGARAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Riwayat Perubahan Anggaran</h2>
+          <span class="caption">Audit trail anggaran</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fakultas</th>
+              <th>Perubahan</th>
+              <th>User</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody id="table-perubahan"></tbody>
+        </table>
+      </section>
+
+      <!-- STATUS AUDIT -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Status Audit Fakultas</h2>
+          <span class="caption">Audit berjalan & selesai</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fakultas</th>
+              <th>Status</th>
+              <th>Auditor</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="table-audit"></tbody>
+        </table>
+      </section>
+
+      <!-- PANEL RISIKO -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Panel Risiko Keuangan</h2>
+          <span class="caption">Prioritas pemantauan</span>
+        </div>
+
+        <div id="alert-list"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function initAudit() {
+
+      // ============================
+      // DATA DUMMY
+      // ============================
+      const risiko = [
+        { fakultas: "FST", level: "Tinggi", persen: 85 },
+        { fakultas: "FEB", level: "Sedang", persen: 60 },
+        { fakultas: "FISIP", level: "Rendah", persen: 30 },
+        { fakultas: "FT", level: "Sedang", persen: 55 },
+        { fakultas: "FK", level: "Tinggi", persen: 78 }
+      ];
+
+      const logAktivitas = [
+        { tgl: "2026-03-01", user: "admin", modul: "Anggaran", aktivitas: "Edit anggaran FST", status: "Sukses" },
+        { tgl: "2026-03-01", user: "biro", modul: "Pengeluaran", aktivitas: "Input pengeluaran FEB", status: "Sukses" },
+        { tgl: "2026-03-02", user: "auditor", modul: "Audit", aktivitas: "Review laporan FISIP", status: "Sukses" },
+        { tgl: "2026-03-02", user: "admin", modul: "Aset", aktivitas: "Update nilai aset FT", status: "Sukses" }
+      ];
+
+      const perubahanAnggaran = [
+        { fakultas: "FST", perubahan: "+ Rp 120.000.000", user: "admin", tgl: "2026-02-20" },
+        { fakultas: "FEB", perubahan: "- Rp 50.000.000", user: "biro", tgl: "2026-02-22" },
+        { fakultas: "FT", perubahan: "+ Rp 80.000.000", user: "admin", tgl: "2026-02-25" }
+      ];
+
+      const statusAudit = [
+        { fakultas: "FST", status: "Audit Berjalan", auditor: "Tim A", catatan: "Menunggu dokumen tambahan" },
+        { fakultas: "FEB", status: "Audit Selesai", auditor: "Tim B", catatan: "Tidak ada temuan" },
+        { fakultas: "FISIP", status: "Audit Berjalan", auditor: "Tim A", catatan: "Perlu klarifikasi pengeluaran" },
+        { fakultas: "FT", status: "Audit Selesai", auditor: "Tim C", catatan: "1 temuan minor" }
+      ];
+
+      // ============================
+      // KPI
+      // ============================
+      document.getElementById("kpi-log").textContent = logAktivitas.length;
+      document.getElementById("kpi-perubahan").textContent = perubahanAnggaran.length;
+      document.getElementById("kpi-temuan").textContent = 12;
+
+      // ============================
+      // CHART RISIKO
+      // ============================
+      const chartRisiko = document.getElementById("chart-risiko");
+      risiko.forEach(r => {
+        const row = document.createElement("div");
+        row.className = "chart-row";
+
+        const warna =
+          r.level === "Tinggi" ? "#dc2626" :
+          r.level === "Sedang" ? "#f59e0b" :
+          "#10b981";
+
+        row.innerHTML = `
+          <div class="chart-label">${r.fakultas}</div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="width:${r.persen}%; background:${warna};"></div>
+          </div>
+          <div style="width:60px; text-align:right;">${r.level}</div>
+        `;
+        chartRisiko.appendChild(row);
+      });
+
+      // ============================
+      // TABLE LOG
+      // ============================
+      const tbodyLog = document.getElementById("table-log");
+      logAktivitas.forEach(l => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${l.tgl}</td>
+          <td>${l.user}</td>
+          <td>${l.modul}</td>
+          <td>${l.aktivitas}</td>
+          <td>${l.status}</td>
+        `;
+        tbodyLog.appendChild(tr);
+      });
+
+      // ============================
+      // TABLE PERUBAHAN ANGGARAN
+      // ============================
+      const tbodyPerubahan = document.getElementById("table-perubahan");
+      perubahanAnggaran.forEach(p => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p.fakultas}</td>
+          <td>${p.perubahan}</td>
+          <td>${p.user}</td>
+          <td>${p.tgl}</td>
+        `;
+        tbodyPerubahan.appendChild(tr);
+      });
+
+      // ============================
+      // TABLE STATUS AUDIT
+      // ============================
+      const tbodyAudit = document.getElementById("table-audit");
+      statusAudit.forEach(a => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${a.fakultas}</td>
+          <td>${a.status}</td>
+          <td>${a.auditor}</td>
+          <td>${a.catatan}</td>
+        `;
+        tbodyAudit.appendChild(tr);
+      });
+
+      // ============================
+      // PANEL RISIKO
+      // ============================
+      const alertList = document.getElementById("alert-list");
+      const alerts = [
+        "🔴 FST: Pengeluaran melebihi pagu (risiko tinggi).",
+        "🟠 FK: Serapan rendah, perlu monitoring.",
+        "🟡 FEB: Keterlambatan laporan pengeluaran.",
+        "🔵 FISIP: Audit berjalan, menunggu dokumen.",
+        "🟣 FT: Temuan minor pada audit terakhir."
+      ];
+
+      alerts.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "alert-item";
+        div.textContent = a;
+        alertList.appendChild(div);
+      });
+    }
+
+    initAudit();
+  </script>
+
+</body>
+</html>

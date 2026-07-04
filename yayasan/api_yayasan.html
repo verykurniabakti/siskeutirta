@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Integrasi API – Yayasan Akatirta</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: #f4f5f7; color: #1f2933; }
+
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar { width: 260px; background: #020617; color: #e5e7eb; padding: 20px; }
+  .menu a { display: block; padding: 8px 10px; color: #d1d5db; text-decoration: none; border-radius: 6px; margin-bottom: 6px; }
+  .menu a.active, .menu a:hover { background: #111827; color: #fff; }
+
+  .main { flex: 1; padding: 24px 32px; }
+  .panel { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+  .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  pre { background: #0f172a; color: #e5e7eb; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.8rem; }
+  th, td { border-bottom: 1px solid #e5e7eb; padding: 6px; }
+  th { background: #f1f5f9; }
+  button { padding: 8px 12px; background: #0ea5e9; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #0284c7; }
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>Yayasan Akatirta</h2>
+    <nav class="menu">
+      <a href="yayasan_dashboard_overview.html">Overview</a>
+      <a href="yayasan_konsolidasi.html">Konsolidasi</a>
+      <a href="yayasan_universitas.html">Universitas</a>
+      <a href="yayasan_lsp.html">LSP Akatirta</a>
+      <a href="yayasan_admin.html">Admin Yayasan</a>
+      <a href="yayasan_api.html" class="active">Integrasi API</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <h1>Integrasi API Yayasan Akatirta</h1>
+    <p>Dokumentasi endpoint untuk Universitas, LSP, dan Unit Bisnis.</p>
+
+    <!-- OVERVIEW -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Arsitektur API</h2>
+      </div>
+      <p>API digunakan untuk sinkronisasi data keuangan dari Universitas dan LSP ke Yayasan.</p>
+
+      <pre>{
+  "universitas" : "https://api.akatirta.or.id/api/v1/universitas",
+  "lsp"         : "https://api.akatirta.or.id/api/v1/lsp",
+  "yayasan"     : "https://api.akatirta.or.id/api/v1/yayasan"
+}</pre>
+    </section>
+
+    <!-- ENDPOINT LIST -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Daftar Endpoint</h2>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Endpoint</th>
+            <th>Method</th>
+            <th>Deskripsi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>/api/v1/lsp/pendapatan</td><td>POST</td><td>Kirim pendapatan LSP</td></tr>
+          <tr><td>/api/v1/lsp/pengeluaran</td><td>POST</td><td>Kirim pengeluaran LSP</td></tr>
+          <tr><td>/api/v1/lsp/laporan</td><td>GET</td><td>Ambil laporan LSP</td></tr>
+
+          <tr><td>/api/v1/universitas/pendapatan</td><td>POST</td><td>Kirim pendapatan universitas</td></tr>
+          <tr><td>/api/v1/universitas/pengeluaran</td><td>POST</td><td>Kirim pengeluaran universitas</td></tr>
+
+          <tr><td>/api/v1/yayasan/konsolidasi</td><td>GET</td><td>Ambil laporan konsolidasi yayasan</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SAMPLE REQUEST -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Contoh Request (LSP → Yayasan)</h2>
+      </div>
+
+      <pre>POST /api/v1/lsp/pendapatan
+Content-Type: application/json
+API-Key: xxxxx-yyyyy-zzzzz
+
+{
+  "tanggal": "2026-03-10",
+  "jenis": "Pelatihan",
+  "program": "IPAL Dasar",
+  "nominal": 1500000,
+  "metode": "QRIS",
+  "fee_gateway": 10500
+}</pre>
+
+      <h3>Response:</h3>
+      <pre>{
+  "status": "success",
+  "message": "Pendapatan LSP diterima",
+  "id_transaksi": "LSP-20260310-001"
+}</pre>
+    </section>
+
+    <!-- CALLBACK -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Contoh Callback (Payment Gateway → LSP → Yayasan)</h2>
+      </div>
+
+      <pre>{
+  "event": "payment.paid",
+  "transaction_id": "TX001",
+  "status": "paid",
+  "paid_at": "2026-03-10 09:12"
+}</pre>
+    </section>
+
+    <!-- STATUS CODES -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Status Codes</h2>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Kode</th><th>Deskripsi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>200</td><td>OK</td></tr>
+          <tr><td>201</td><td>Created</td></tr>
+          <tr><td>400</td><td>Bad Request</td></tr>
+          <tr><td>401</td><td>Unauthorized</td></tr>
+          <tr><td>500</td><td>Server Error</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- API KEY -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>API Key Management</h2>
+      </div>
+
+      <button>Generate API Key Baru</button>
+
+      <table>
+        <thead>
+          <tr><th>API Key</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>abcd-1234-efgh-5678</td>
+            <td>Aktif</td>
+            <td><button>Revoke</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>LSP Akatirta – Yayasan Tirta Dharma</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #020617; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #111827; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 180px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #0ea5e9;
+    }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f1f5f9; font-weight: 600; }
+
+    .alert-item { margin-bottom: 4px; font-size: 0.8rem; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Yayasan Tirta Dharma</h2>
+        <p>Unit LSP Akatirta</p>
+      </div>
+
+      <nav class="menu">
+        <a href="yayasan_dashboard_overview.html">Overview</a>
+        <a href="yayasan_konsolidasi.html">Konsolidasi Keuangan</a>
+        <a href="yayasan_universitas.html">Universitas</a>
+        <a href="yayasan_lsp.html" class="active">LSP Akatirta</a>
+        <a href="#">Unit Bisnis Lain</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>LSP Akatirta – Ringkasan untuk Yayasan</h1>
+        <span class="caption">Pendapatan • Pengeluaran • Laba Rugi • Skema • Pelatihan</span>
+      </header>
+
+      <!-- KPI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>KPI LSP Akatirta</h2>
+          <span class="caption">Simulasi</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pendapatan</div>
+            <div class="kpi-value">Rp 1.280.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pengeluaran</div>
+            <div class="kpi-value">Rp 740.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Laba / Rugi LSP</div>
+            <div class="kpi-value" style="color:#16a34a;">Rp 540.000.000</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Pendapatan Pelatihan</div>
+            <div class="kpi-value">Rp 820.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pendapatan Sertifikasi</div>
+            <div class="kpi-value">Rp 460.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Kontribusi ke Yayasan</div>
+            <div class="kpi-value">Rp 540.000.000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRAFIK PENDAPATAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pendapatan LSP</h2>
+          <span class="caption">Pelatihan • Sertifikasi</span>
+        </div>
+
+        <div id="chart-pendapatan" class="chart"></div>
+      </section>
+
+      <!-- GRAFIK PENGELUARAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pengeluaran LSP</h2>
+          <span class="caption">Honor • Operasional • TUK • Bahan Praktik</span>
+        </div>
+
+        <div id="chart-pengeluaran" class="chart"></div>
+      </section>
+
+      <!-- LAPORAN PER SKEMA -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Laporan per Skema Sertifikasi</h2>
+          <span class="caption">Operator IPAL • 3R • K3 Lingkungan</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Skema</th>
+              <th>Pendapatan</th>
+              <th>Pengeluaran</th>
+              <th>Laba/Rugi</th>
+              <th>Margin</th>
+            </tr>
+          </thead>
+          <tbody id="table-skema"></tbody>
+        </table>
+      </section>
+
+      <!-- LAPORAN PER PELATIHAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Laporan per Pelatihan</h2>
+          <span class="caption">IPAL • 3R • K3 • Audit Lingkungan</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Pelatihan</th>
+              <th>Pendapatan</th>
+              <th>Pengeluaran</th>
+              <th>Laba/Rugi</th>
+              <th>Margin</th>
+            </tr>
+          </thead>
+          <tbody id="table-pelatihan"></tbody>
+        </table>
+      </section>
+
+      <!-- NOTIFIKASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Notifikasi LSP</h2>
+          <span class="caption">Sinyal penting</span>
+        </div>
+
+        <div class="alert-item">🟠 Pengeluaran LSP naik 12%</div>
+        <div class="alert-item">🟡 Pendapatan sertifikasi turun 8%</div>
+        <div class="alert-item">🔵 Laporan LSP siap dikirim ke yayasan</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function initLSP() {
+
+      const pendapatan = [
+        { label: "Pelatihan", persen: 64 },
+        { label: "Sertifikasi", persen: 36 }
+      ];
+
+      const pengeluaran = [
+        { label: "Honor Asesor", persen: 40 },
+        { label: "Operasional Uji", persen: 30 },
+        { label: "Sewa TUK", persen: 18 },
+        { label: "Bahan Praktik", persen: 12 }
+      ];
+
+      const skema = [
+        { nama: "Operator IPAL", pend: 320000000, peng: 110000000 },
+        { nama: "Pengelola Sampah 3R", pend: 210000000, peng: 90000000 },
+        { nama: "Teknisi K3 Lingkungan", pend: 180000000, peng: 75000000 }
+      ];
+
+      const pelatihan = [
+        { nama: "IPAL Dasar", pend: 420000000, peng: 160000000 },
+        { nama: "3R Terpadu", pend: 260000000, peng: 120000000 },
+        { nama: "K3 Lingkungan", pend: 140000000, peng: 60000000 }
+      ];
+
+      function renderChart(containerId, data) {
+        const container = document.getElementById(containerId);
+        data.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "chart-row";
+          row.innerHTML = `
+            <div class="chart-label">${item.label}</div>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="width:${item.persen}%;"></div>
+            </div>
+            <div style="width:40px; text-align:right;">${item.persen}%</div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      renderChart("chart-pendapatan", pendapatan);
+      renderChart("chart-pengeluaran", pengeluaran);
+
+      const tbodySkema = document.getElementById("table-skema");
+      skema.forEach(s => {
+        const laba = s.pend - s.peng;
+        const margin = ((laba / s.pend) * 100).toFixed(1);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${s.nama}</td>
+          <td>Rp ${s.pend.toLocaleString("id-ID")}</td>
+          <td>Rp ${s.peng.toLocaleString("id-ID")}</td>
+          <td>Rp ${laba.toLocaleString("id-ID")}</td>
+          <td>${margin}%</td>
+        `;
+        tbodySkema.appendChild(tr);
+      });
+
+      const tbodyPel = document.getElementById("table-pelatihan");
+      pelatihan.forEach(p => {
+        const laba = p.pend - p.peng;
+        const margin = ((laba / p.pend) * 100).toFixed(1);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p.nama}</td>
+          <td>Rp ${p.pend.toLocaleString("id-ID")}</td>
+          <td>Rp ${p.peng.toLocaleString("id-ID")}</td>
+          <td>Rp ${laba.toLocaleString("id-ID")}</td>
+          <td>${margin}%</td>
+        `;
+        tbodyPel.appendChild(tr);
+      });
+    }
+
+    initLSP();
+  </script>
+
+</body>
+</html>

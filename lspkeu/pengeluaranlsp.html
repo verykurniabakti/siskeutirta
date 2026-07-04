@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pengeluaran LSP Akatirta – Teknik Lingkungan</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #0f172a; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #1e293b; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 180px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #f97316;
+    }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f1f5f9; font-weight: 600; }
+
+    .filter-box { display: flex; gap: 12px; margin-bottom: 12px; }
+    .filter-box select, .filter-box input {
+      padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.8rem;
+    }
+
+    .alert-item { margin-bottom: 4px; font-size: 0.8rem; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>LSP Akatirta</h2>
+        <p>Teknik Lingkungan • Keuangan</p>
+      </div>
+
+      <nav class="menu">
+        <a href="lsp_keuangan_dashboard.html">Dashboard Keuangan</a>
+        <a href="lsp_pendapatan.html">Pendapatan</a>
+        <a href="lsp_pengeluaran.html" class="active">Pengeluaran</a>
+        <a href="lsp_laporan.html">Laporan Keuangan</a>
+        <a href="lsp_gateway.html">Payment Gateway</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Pengeluaran LSP Akatirta</h1>
+        <span class="caption">Honor • Operasional • TUK • Bahan Praktik</span>
+      </header>
+
+      <!-- KPI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>KPI Pengeluaran</h2>
+          <span class="caption">Simulasi</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pengeluaran</div>
+            <div class="kpi-value">Rp 740.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Honor Asesor</div>
+            <div class="kpi-value">Rp 210.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Operasional Uji</div>
+            <div class="kpi-value">Rp 180.000.000</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Sewa TUK</div>
+            <div class="kpi-value">Rp 120.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Bahan Praktik</div>
+            <div class="kpi-value">Rp 90.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Transport</div>
+            <div class="kpi-value">Rp 40.000.000</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Disetujui</div>
+            <div class="kpi-value">412</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Menunggu</div>
+            <div class="kpi-value">8</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ditolak</div>
+            <div class="kpi-value">1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRAFIK PENGELUARAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pengeluaran per Kategori</h2>
+          <span class="caption">Honor • Operasional • TUK • Bahan Praktik</span>
+        </div>
+
+        <div id="chart-pengeluaran" class="chart"></div>
+      </section>
+
+      <!-- FILTER -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Filter Pengeluaran</h2>
+          <span class="caption">Kategori • Status • Tanggal</span>
+        </div>
+
+        <div class="filter-box">
+          <select>
+            <option>Semua Kategori</option>
+            <option>Honor Asesor</option>
+            <option>Operasional Uji</option>
+            <option>Sewa TUK</option>
+            <option>Bahan Praktik</option>
+            <option>Transport</option>
+          </select>
+
+          <select>
+            <option>Semua Status</option>
+            <option>Disetujui</option>
+            <option>Menunggu</option>
+            <option>Ditolak</option>
+          </select>
+
+          <input type="date" />
+          <input type="date" />
+        </div>
+      </section>
+
+      <!-- TABEL PENGELUARAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Daftar Pengeluaran</h2>
+          <span class="caption">Simulasi</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>Keterangan</th>
+              <th>Nominal</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="table-pengeluaran"></tbody>
+        </table>
+      </section>
+
+      <!-- NOTIFIKASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Notifikasi Pengeluaran</h2>
+          <span class="caption">Prioritas pemantauan</span>
+        </div>
+
+        <div class="alert-item">🟠 8 pengeluaran menunggu persetujuan</div>
+        <div class="alert-item">🟡 2 honor asesor belum dibayar</div>
+        <div class="alert-item">🟣 1 TUK belum diselesaikan</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function initPengeluaran() {
+
+      const pengeluaranKategori = [
+        { kategori: "Honor Asesor", persen: 40 },
+        { kategori: "Operasional Uji", persen: 30 },
+        { kategori: "Sewa TUK", persen: 18 },
+        { kategori: "Bahan Praktik", persen: 12 }
+      ];
+
+      const pengeluaran = [
+        { tgl: "2026-03-10", jenis: "Honor Asesor", ket: "Uji Operator IPAL", nominal: 2500000, status: "Disetujui" },
+        { tgl: "2026-03-09", jenis: "Operasional Uji", ket: "Pembelian APD", nominal: 1500000, status: "Menunggu" },
+        { tgl: "2026-03-08", jenis: "Sewa TUK", ket: "TUK IPAL", nominal: 5000000, status: "Disetujui" }
+      ];
+
+      const chartContainer = document.getElementById("chart-pengeluaran");
+      pengeluaranKategori.forEach(p => {
+        const row = document.createElement("div");
+        row.className = "chart-row";
+        row.innerHTML = `
+          <div class="chart-label">${p.kategori}</div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="width:${p.persen}%;"></div>
+          </div>
+          <div style="width:40px; text-align:right;">${p.persen}%</div>
+        `;
+        chartContainer.appendChild(row);
+      });
+
+      const tbody = document.getElementById("table-pengeluaran");
+      pengeluaran.forEach(p => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p.tgl}</td>
+          <td>${p.jenis}</td>
+          <td>${p.ket}</td>
+          <td>Rp ${p.nominal.toLocaleString("id-ID")}</td>
+          <td>${p.status}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    initPengeluaran();
+  </script>
+
+</body>
+</html>

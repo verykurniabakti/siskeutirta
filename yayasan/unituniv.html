@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Universitas – Yayasan Tirta Dharma</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #020617; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #111827; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 180px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #0ea5e9;
+    }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f1f5f9; font-weight: 600; }
+
+    .alert-item { margin-bottom: 4px; font-size: 0.8rem; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Yayasan Tirta Dharma</h2>
+        <p>Unit Universitas</p>
+      </div>
+
+      <nav class="menu">
+        <a href="yayasan_dashboard_overview.html">Overview</a>
+        <a href="yayasan_konsolidasi.html">Konsolidasi Keuangan</a>
+        <a href="yayasan_universitas.html" class="active">Universitas</a>
+        <a href="yayasan_lsp.html">LSP Akatirta</a>
+        <a href="#">Unit Bisnis Lain</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Universitas – Ringkasan untuk Yayasan</h1>
+        <span class="caption">Akademik • Non-Akademik • Pengeluaran • Fakultas</span>
+      </header>
+
+      <!-- KPI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>KPI Universitas</h2>
+          <span class="caption">Simulasi</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Pendapatan Akademik</div>
+            <div class="kpi-value">Rp 7.200.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pendapatan Non-Akademik</div>
+            <div class="kpi-value">Rp 2.600.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pengeluaran</div>
+            <div class="kpi-value">Rp 7.100.000.000</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Laba / Rugi Universitas</div>
+            <div class="kpi-value" style="color:#16a34a;">Rp 2.700.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Kontribusi ke Yayasan</div>
+            <div class="kpi-value">Rp 9.800.000.000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRAFIK PENDAPATAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pendapatan Universitas</h2>
+          <span class="caption">Akademik vs Non-Akademik</span>
+        </div>
+
+        <div id="chart-pendapatan" class="chart"></div>
+      </section>
+
+      <!-- GRAFIK PENGELUARAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pengeluaran Universitas</h2>
+          <span class="caption">Operasional • SDM • Sarpras • Investasi</span>
+        </div>
+
+        <div id="chart-pengeluaran" class="chart"></div>
+      </section>
+
+      <!-- TABEL FAKULTAS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Ringkasan Fakultas & Unit</h2>
+          <span class="caption">Pendapatan • Pengeluaran • Laba/Rugi</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fakultas / Unit</th>
+              <th>Pendapatan</th>
+              <th>Pengeluaran</th>
+              <th>Laba/Rugi</th>
+            </tr>
+          </thead>
+          <tbody id="table-fakultas"></tbody>
+        </table>
+      </section>
+
+      <!-- NOTIFIKASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Notifikasi Universitas</h2>
+          <span class="caption">Sinyal penting</span>
+        </div>
+
+        <div class="alert-item">🟠 Pendapatan non-akademik turun 7%</div>
+        <div class="alert-item">🟡 Pengeluaran sarpras naik 12%</div>
+        <div class="alert-item">🔵 Fakultas Teknik mencatat surplus tertinggi</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function initUniversitas() {
+
+      const pendapatan = [
+        { label: "Akademik", persen: 73 },
+        { label: "Non-Akademik", persen: 27 }
+      ];
+
+      const pengeluaran = [
+        { label: "Operasional", persen: 40 },
+        { label: "SDM", persen: 32 },
+        { label: "Sarpras", persen: 18 },
+        { label: "Investasi", persen: 10 }
+      ];
+
+      const fakultas = [
+        { nama: "Fakultas Teknik", pend: 2400000000, peng: 1300000000 },
+        { nama: "Fakultas Sains", pend: 1800000000, peng: 1100000000 },
+        { nama: "Fakultas Ekonomi", pend: 1600000000, peng: 900000000 },
+        { nama: "Pascasarjana", pend: 900000000, peng: 600000000 }
+      ];
+
+      function renderChart(containerId, data) {
+        const container = document.getElementById(containerId);
+        data.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "chart-row";
+          row.innerHTML = `
+            <div class="chart-label">${item.label}</div>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="width:${item.persen}%;"></div>
+            </div>
+            <div style="width:40px; text-align:right;">${item.persen}%</div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      renderChart("chart-pendapatan", pendapatan);
+      renderChart("chart-pengeluaran", pengeluaran);
+
+      const tbody = document.getElementById("table-fakultas");
+      fakultas.forEach(f => {
+        const laba = f.pend - f.peng;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${f.nama}</td>
+          <td>Rp ${f.pend.toLocaleString("id-ID")}</td>
+          <td>Rp ${f.peng.toLocaleString("id-ID")}</td>
+          <td>Rp ${laba.toLocaleString("id-ID")}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    initUniversitas();
+  </script>
+
+</body>
+</html>

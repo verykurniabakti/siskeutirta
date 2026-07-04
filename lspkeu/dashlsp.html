@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard Keuangan LSP Akatirta – Teknik Lingkungan</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #0f172a; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #1e293b; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 180px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #0ea5e9;
+    }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f1f5f9; font-weight: 600; }
+
+    .alert-item { margin-bottom: 4px; font-size: 0.8rem; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>LSP Akatirta</h2>
+        <p>Teknik Lingkungan • Keuangan</p>
+      </div>
+
+      <nav class="menu">
+        <a href="lsp_keuangan_dashboard.html" class="active">Dashboard Keuangan</a>
+        <a href="lsp_pendapatan.html">Pendapatan</a>
+        <a href="lsp_pengeluaran.html">Pengeluaran</a>
+        <a href="lsp_laporan.html">Laporan Keuangan</a>
+        <a href="lsp_gateway.html">Payment Gateway</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Dashboard Keuangan LSP Akatirta</h1>
+        <span class="caption">Teknik Lingkungan • Pendapatan • Pengeluaran • Laba Rugi</span>
+      </header>
+
+      <!-- KPI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>KPI Keuangan LSP</h2>
+          <span class="caption">Real-time (simulasi)</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pendapatan</div>
+            <div class="kpi-value">Rp 1.280.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pengeluaran</div>
+            <div class="kpi-value">Rp 740.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Laba / Rugi</div>
+            <div class="kpi-value" style="color:#16a34a;">Rp 540.000.000</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Pendapatan Pelatihan</div>
+            <div class="kpi-value">Rp 820.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pendapatan Sertifikasi</div>
+            <div class="kpi-value">Rp 460.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Fee Payment Gateway</div>
+            <div class="kpi-value">Rp 12.400.000</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Transaksi Berhasil</div>
+            <div class="kpi-value">432</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending</div>
+            <div class="kpi-value">18</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Expired</div>
+            <div class="kpi-value">6</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRAFIK PENDAPATAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pendapatan per Kategori Pelatihan</h2>
+          <span class="caption">IPAL • 3R • K3 • Audit Lingkungan</span>
+        </div>
+
+        <div id="chart-pelatihan" class="chart"></div>
+      </section>
+
+      <!-- GRAFIK SERTIFIKASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pendapatan per Skema Sertifikasi</h2>
+          <span class="caption">Operator IPAL • 3R • K3 Lingkungan</span>
+        </div>
+
+        <div id="chart-sertifikasi" class="chart"></div>
+      </section>
+
+      <!-- GRAFIK PENGELUARAN -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pengeluaran per Kategori</h2>
+          <span class="caption">Honor • Operasional • TUK • Bahan Praktik</span>
+        </div>
+
+        <div id="chart-pengeluaran" class="chart"></div>
+      </section>
+
+      <!-- NOTIFIKASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Notifikasi Keuangan</h2>
+          <span class="caption">Prioritas pemantauan</span>
+        </div>
+
+        <div class="alert-item">🟠 18 pembayaran pending</div>
+        <div class="alert-item">🟡 4 pengeluaran menunggu persetujuan</div>
+        <div class="alert-item">🔵 2 honor asesor belum dibayar</div>
+        <div class="alert-item">🟣 1 TUK belum diselesaikan</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function renderCharts() {
+
+      const pelatihan = [
+        { kategori: "IPAL Operator", persen: 45 },
+        { kategori: "Pengelolaan Sampah 3R", persen: 28 },
+        { kategori: "K3 Lingkungan", persen: 18 },
+        { kategori: "Audit Lingkungan", persen: 9 }
+      ];
+
+      const sertifikasi = [
+        { skema: "Operator IPAL", jumlah: 120 },
+        { skema: "Pengelola Sampah 3R", jumlah: 75 },
+        { skema: "Teknisi K3 Lingkungan", jumlah: 58 },
+        { skema: "Enumerator Air", jumlah: 32 }
+      ];
+
+      const pengeluaran = [
+        { kategori: "Honor Asesor", persen: 40 },
+        { kategori: "Operasional Uji", persen: 30 },
+        { kategori: "Sewa TUK", persen: 18 },
+        { kategori: "Bahan Praktik", persen: 12 }
+      ];
+
+      function renderChart(containerId, data, labelKey, valueKey) {
+        const container = document.getElementById(containerId);
+        data.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "chart-row";
+          row.innerHTML = `
+            <div class="chart-label">${item[labelKey]}</div>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="width:${item[valueKey]}%;"></div>
+            </div>
+            <div style="width:40px; text-align:right;">${item[valueKey]}%</div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      renderChart("chart-pelatihan", pelatihan, "kategori", "persen");
+      renderChart("chart-pengeluaran", pengeluaran, "kategori", "persen");
+
+      const maxSertifikasi = Math.max(...sertifikasi.map(s => s.jumlah));
+      const sertifikasiContainer = document.getElementById("chart-sertifikasi");
+      sertifikasi.forEach(s => {
+        const persen = Math.round((s.jumlah / maxSertifikasi) * 100);
+        const row = document.createElement("div");
+        row.className = "chart-row";
+        row.innerHTML = `
+          <div class="chart-label">${s.skema}</div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="width:${persen}%;"></div>
+          </div>
+          <div style="width:40px; text-align:right;">${s.jumlah}</div>
+        `;
+        sertifikasiContainer.appendChild(row);
+      });
+    }
+
+    renderCharts();
+  </script>
+
+</body>
+</html>

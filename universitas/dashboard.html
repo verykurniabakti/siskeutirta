@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard Keuangan Universitas</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.0.1">
+
+
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Universitas</h2>
+        <p>e-Budgeting & Keuangan</p>
+      </div>
+      <nav class="menu">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="pembayaran.html">Pembayaran Mahasiswa</a>
+        <a href="anggaran.html">Anggaran Fakultas/Prodi</a>
+        <a href="pengeluaran.html">Pengeluaran Unit</a>
+        <a href="aset.html">Aset & Penyusutan</a>
+        <a href="penelitian.html">Penelitian & Hibah</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Dashboard Keuangan Universitas</h1>
+        <span class="caption">Mockup statis • Data simulasi • Siap screenshot</span>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <h3>Total Pembayaran Mahasiswa</h3>
+          <p class="kpi-value" id="kpi-pembayaran">Rp 0</p>
+          <span class="kpi-sub">Periode berjalan</span>
+        </div>
+        <div class="kpi-card">
+          <h3>Realisasi Anggaran</h3>
+          <p class="kpi-value" id="kpi-anggaran">0%</p>
+          <div class="progress">
+            <div class="progress-bar" id="progress-anggaran"></div>
+          </div>
+          <span class="kpi-sub">Terhadap total anggaran</span>
+        </div>
+        <div class="kpi-card">
+          <h3>Pengeluaran Operasional</h3>
+          <p class="kpi-value" id="kpi-pengeluaran">Rp 0</p>
+          <span class="kpi-sub">Semua fakultas</span>
+        </div>
+        <div class="kpi-card">
+          <h3>Nilai Aset Tercatat</h3>
+          <p class="kpi-value" id="kpi-aset">Rp 0</p>
+          <span class="kpi-sub">Setelah penyusutan</span>
+        </div>
+      </section>
+
+      <section class="panel-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Ringkasan per Fakultas</h2>
+            <span class="caption">Simulasi 3 Fakultas</span>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Fakultas</th>
+                <th>Pembayaran Mahasiswa</th>
+                <th>Realisasi Anggaran</th>
+                <th>Pengeluaran</th>
+              </tr>
+            </thead>
+            <tbody id="table-fakultas"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Aktivitas Terakhir</h2>
+            <span class="caption">Pembayaran, pengeluaran, aset, penelitian</span>
+          </div>
+          <ul class="activity-list" id="activity-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/app.js?v=1.0.1"></script>
+  <script>
+    // Inisialisasi dashboard universitas
+    initUniversitasDashboard();
+  </script>
+</body>
+</html>

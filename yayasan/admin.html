@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Admin Yayasan – Pengaturan</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: #f4f5f7; color: #1f2933; }
+
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar { width: 260px; background: #020617; color: #e5e7eb; padding: 20px; }
+  .menu a { display: block; padding: 8px 10px; color: #d1d5db; text-decoration: none; border-radius: 6px; margin-bottom: 6px; }
+  .menu a.active, .menu a:hover { background: #111827; color: #fff; }
+
+  .main { flex: 1; padding: 24px 32px; }
+  .panel { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+  .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .input-row { margin-bottom: 10px; }
+  input, select { padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; width: 100%; }
+  button { padding: 8px 12px; background: #0ea5e9; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #0284c7; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.8rem; }
+  th, td { border-bottom: 1px solid #e5e7eb; padding: 6px; }
+  th { background: #f1f5f9; }
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>Admin Yayasan</h2>
+    <nav class="menu">
+      <a href="yayasan_dashboard_overview.html">Overview</a>
+      <a href="yayasan_konsolidasi.html">Konsolidasi</a>
+      <a href="yayasan_universitas.html">Universitas</a>
+      <a href="yayasan_lsp.html">LSP Akatirta</a>
+      <a href="yayasan_admin.html" class="active">Admin Yayasan</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <h1>Pengaturan Yayasan</h1>
+
+    <!-- UNIT MANAGEMENT -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Manajemen Unit</h2>
+      </div>
+
+      <div class="input-row">
+        <input type="text" placeholder="Nama Unit Baru">
+      </div>
+      <button>Tambah Unit</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Universitas</td><td><button>Edit</button> <button>Hapus</button></td></tr>
+          <tr><td>LSP Akatirta</td><td><button>Edit</button> <button>Hapus</button></td></tr>
+          <tr><td>Unit Lain</td><td><button>Edit</button> <button>Hapus</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PERIODE -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Pengaturan Periode Laporan</h2>
+      </div>
+
+      <div class="input-row">
+        <select>
+          <option>2026</option>
+          <option>2025</option>
+          <option>2024</option>
+        </select>
+      </div>
+
+      <button>Simpan Periode</button>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Pengaturan Audit</h2>
+      </div>
+
+      <div class="input-row">
+        <select>
+          <option>Internal Audit</option>
+          <option>Audit Eksternal</option>
+        </select>
+      </div>
+
+      <button>Aktifkan Audit</button>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

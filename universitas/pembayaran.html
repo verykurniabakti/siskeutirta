@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pembayaran Mahasiswa</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.0.1" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Universitas</h2>
+        <p>e-Budgeting & Keuangan</p>
+      </div>
+      <nav class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="pembayaran.html" class="active">Pembayaran Mahasiswa</a>
+        <a href="anggaran.html">Anggaran Fakultas/Prodi</a>
+        <a href="pengeluaran.html">Pengeluaran Unit</a>
+        <a href="aset.html">Aset & Penyusutan</a>
+        <a href="penelitian.html">Penelitian & Hibah</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Pembayaran Mahasiswa</h1>
+        <span class="caption">Data simulasi • Siap screenshot</span>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Filter Data</h2>
+        </div>
+
+        <div style="display:flex; gap:16px; margin-bottom:16px;">
+          <select id="filter-fakultas" class="input">
+            <option value="">Semua Fakultas</option>
+          </select>
+
+          <select id="filter-prodi" class="input">
+            <option value="">Semua Prodi</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Daftar Pembayaran Mahasiswa</h2>
+          <span class="caption">Periode berjalan</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Nama Mahasiswa</th>
+              <th>NIM</th>
+              <th>Fakultas</th>
+              <th>Prodi</th>
+              <th>Tagihan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="table-mahasiswa"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/app.js?v=1.0.1"></script>
+  <script>
+    initPembayaranMahasiswa();
+  </script>
+</body>
+</html>

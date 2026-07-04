@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard Yayasan Tirta Dharma</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #020617; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #111827; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.1rem; font-weight: 600; }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 180px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f1f5f9; font-weight: 600; }
+
+    .alert-item { margin-bottom: 4px; font-size: 0.8rem; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Yayasan Tirta Dharma</h2>
+        <p>Konsolidasi Keuangan</p>
+      </div>
+
+      <nav class="menu">
+        <a href="yayasan_dashboard_overview.html">Overview</a>
+        <a href="yayasan_konsolidasi.html" class="active">Konsolidasi Keuangan</a>
+        <a href="yayasan_universitas.html">Universitas</a>
+        <a href="yayasan_lsp.html">LSP Akatirta</a>
+        <a href="#">Unit Bisnis Lain</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Konsolidasi Keuangan Yayasan</h1>
+        <span class="caption">Pendapatan • Pengeluaran • Laba Rugi • Arus Kas</span>
+      </header>
+
+      <!-- KPI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>KPI Konsolidasi</h2>
+          <span class="caption">Simulasi</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Pendapatan Konsolidasi</div>
+            <div class="kpi-value">Rp 12.400.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pengeluaran Konsolidasi</div>
+            <div class="kpi-value">Rp 8.700.000.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Laba / Rugi Yayasan</div>
+            <div class="kpi-value" style="color:#16a34a;">Rp 3.700.000.000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRAFIK LABA RUGI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Grafik Laba Rugi Yayasan (12 Bulan)</h2>
+          <span class="caption">Tren keuangan tahunan</span>
+        </div>
+
+        <div id="chart-labarugi" class="chart"></div>
+      </section>
+
+      <!-- ARUS KAS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Arus Kas Yayasan</h2>
+          <span class="caption">Cash In vs Cash Out</span>
+        </div>
+
+        <div id="chart-aruskas" class="chart"></div>
+      </section>
+
+      <!-- TABEL KONSOLIDASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Laporan Konsolidasi per Unit</h2>
+          <span class="caption">Pendapatan • Pengeluaran • Laba/Rugi</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Pendapatan</th>
+              <th>Pengeluaran</th>
+              <th>Laba/Rugi</th>
+              <th>Kontribusi (%)</th>
+            </tr>
+          </thead>
+          <tbody id="table-unit"></tbody>
+        </table>
+      </section>
+
+      <!-- NOTIFIKASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Notifikasi Konsolidasi</h2>
+          <span class="caption">Sinyal penting yayasan</span>
+        </div>
+
+        <div class="alert-item">🟠 Pengeluaran yayasan naik 6% bulan ini</div>
+        <div class="alert-item">🟡 Pendapatan LSP turun 4% dibanding bulan lalu</div>
+        <div class="alert-item">🔵 Laporan siap dikirim ke auditor yayasan</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function initKonsolidasi() {
+
+      const labaRugi = [
+        { bulan: "Jan", persen: 40 },
+        { bulan: "Feb", persen: 55 },
+        { bulan: "Mar", persen: 70 },
+        { bulan: "Apr", persen: 45 },
+        { bulan: "Mei", persen: 60 },
+        { bulan: "Jun", persen: 52 },
+        { bulan: "Jul", persen: 68 },
+        { bulan: "Agu", persen: 75 },
+        { bulan: "Sep", persen: 62 },
+        { bulan: "Okt", persen: 58 },
+        { bulan: "Nov", persen: 72 },
+        { bulan: "Des", persen: 80 }
+      ];
+
+      const arusKas = [
+        { label: "Cash In", persen: 64 },
+        { label: "Cash Out", persen: 36 }
+      ];
+
+      const unitDetail = [
+        { nama: "Universitas", pend: 9800000000, peng: 7100000000 },
+        { nama: "LSP Akatirta", pend: 1280000000, peng: 740000000 },
+        { nama: "Unit Lain", pend: 1320000000, peng: 860000000 }
+      ];
+
+      function renderChart(containerId, data, labelKey, valueKey) {
+        const container = document.getElementById(containerId);
+        data.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "chart-row";
+          row.innerHTML = `
+            <div class="chart-label">${item[labelKey]}</div>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="width:${item[valueKey]}%;"></div>
+            </div>
+            <div style="width:40px; text-align:right;">${item[valueKey]}%</div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      renderChart("chart-labarugi", labaRugi, "bulan", "persen");
+      renderChart("chart-aruskas", arusKas, "label", "persen");
+
+      const totalPend = unitDetail.reduce((s, u) => s + u.pend, 0);
+      const tbody = document.getElementById("table-unit");
+
+      unitDetail.forEach(u => {
+        const laba = u.pend - u.peng;
+        const kontribusi = ((u.pend / totalPend) * 100).toFixed(1);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${u.nama}</td>
+          <td>Rp ${u.pend.toLocaleString("id-ID")}</td>
+          <td>Rp ${u.peng.toLocaleString("id-ID")}</td>
+          <td>Rp ${laba.toLocaleString("id-ID")}</td>
+          <td>${kontribusi}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    initKonsolidasi();
+  </script>
+
+</body>
+</html>

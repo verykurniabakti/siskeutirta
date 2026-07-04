@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anggaran Fakultas/Prodi</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #111827; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #1f2937; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+
+    .input { padding: 8px 10px; border-radius: 6px; border: 1px solid #d1d5db; flex: 1; }
+    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-secondary { background: #6b7280; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-small { background: #4b5563; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .table th, .table td { padding: 8px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f9fafb; font-weight: 600; }
+
+    /* Modal */
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+             background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; }
+    .modal-content { background: #fff; padding: 24px; border-radius: 10px; width: 380px; }
+    .modal-content h2 { margin-bottom: 12px; }
+    .modal-content p { margin-bottom: 8px; }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+  <div class="sidebar-header">
+    <h2>Universitas</h2>
+    <p>e-Budgeting & Keuangan</p>
+  </div>
+
+  <nav class="menu">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="pembayaran.html">Pembayaran Mahasiswa</a>
+    <a href="anggaran.html" class="active">Anggaran Fakultas/Prodi</a>
+    <a href="pengeluaran.html">Pengeluaran Unit</a>
+    <a href="aset.html">Aset & Penyusutan</a>
+    <a href="penelitian.html">Penelitian & Hibah</a>
+  </nav>
+</aside>
+    
+    
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Anggaran Fakultas/Prodi</h1>
+        <span class="caption">Pengajuan • Review • Approval • Pengesahan</span>
+      </header>
+
+      <!-- FORM -->
+      <section class="panel">
+        <div class="panel-header"><h2>Ajukan Anggaran Baru</h2></div>
+
+        <div style="display:flex; gap:16px; margin-bottom:12px;">
+          <input id="input-unit" class="input" placeholder="Nama Fakultas / Prodi">
+          <input id="input-kegiatan" class="input" placeholder="Nama Kegiatan">
+          <input id="input-nominal" class="input" placeholder="Nominal (Rp)">
+          <button id="btn-ajukan" class="btn-primary">Ajukan</button>
+        </div>
+
+        <div style="display:flex; gap:16px; margin-top:12px; align-items:center;">
+          <a class="btn-primary" href="#">Unduh Template XLSX</a>
+
+          <label class="btn-secondary">
+            Unggah Anggaran XLSX
+            <input type="file" id="upload-anggaran" accept=".xlsx" style="display:none;">
+          </label>
+
+          <span id="upload-status" class="caption"></span>
+        </div>
+      </section>
+
+      <!-- TABLE -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Daftar Pengajuan Anggaran</h2>
+          <span class="caption">Simulasi workflow anggaran</span>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Kegiatan</th>
+              <th>Nominal</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-anggaran"></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-anggaran" class="modal">
+    <div class="modal-content">
+      <h2>Detail Anggaran</h2>
+      <p><strong>Unit:</strong> <span id="detail-unit"></span></p>
+      <p><strong>Kegiatan:</strong> <span id="detail-kegiatan"></span></p>
+      <p><strong>Nominal:</strong> <span id="detail-nominal"></span></p>
+      <p><strong>Status:</strong> <span id="detail-status"></span></p>
+      <button id="close-modal" class="btn-primary">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    
+function initAnggaran() {
+
+  // ============================
+  // DATA DUMMY (dibuat global)
+  // ============================
+  window.dataAnggaran = [
+    { unit: "Fakultas Sains & Teknologi", kegiatan: "Pengadaan Alat Lab", nominal: 150000000, status: "Menunggu Review Dekan" },
+    { unit: "Fakultas Ekonomi & Bisnis", kegiatan: "Seminar Nasional", nominal: 50000000, status: "Disetujui Dekan" },
+    { unit: "FISIP", kegiatan: "Pengabdian Masyarakat", nominal: 30000000, status: "Disahkan Rektorat" },
+    { unit: "Fakultas Hukum", kegiatan: "Lokakarya Hukum Nasional", nominal: 45000000, status: "Menunggu Review Dekan" },
+    { unit: "Fakultas Kedokteran", kegiatan: "Pelatihan Bedah Minor", nominal: 200000000, status: "Menunggu Pengesahan Rektorat" },
+    { unit: "Fakultas Pertanian", kegiatan: "Riset Pangan Organik", nominal: 80000000, status: "Disetujui Dekan" },
+    { unit: "Fakultas Teknik", kegiatan: "Renovasi Bengkel Mesin", nominal: 120000000, status: "Menunggu Review Dekan" }
+  ];
+
+  const tbody = document.getElementById("table-anggaran");
+
+  // ============================
+  // RENDER TABEL
+  // ============================
+  window.renderAnggaran = function () {
+    tbody.innerHTML = "";
+    window.dataAnggaran.forEach((d, i) => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${d.unit}</td>
+          <td>${d.kegiatan}</td>
+          <td>Rp ${d.nominal.toLocaleString("id-ID")}</td>
+          <td>${d.status}</td>
+          <td>
+            <button class="btn-small" onclick="detailAnggaran(${i})">Detail</button>
+            <button class="btn-small" onclick="reviewAnggaran(${i})">Review</button>
+            <button class="btn-small" onclick="approveAnggaran(${i})">Approve</button>
+            <button class="btn-small" onclick="sahkanAnggaran(${i})">Sahkan</button>
+            <button class="btn-small" onclick="hapusAnggaran(${i})" style="background:#dc2626;">Hapus</button>
+            <button class="btn-small" onclick="cetakAnggaran(${i})" style="background:#059669;">Cetak</button>
+          </td>
+        </tr>
+      `;
+    });
+  };
+
+  renderAnggaran();
+
+  // ============================
+  // AJUKAN ANGGARAN BARU
+  // ============================
+  document.getElementById("btn-ajukan").onclick = () => {
+    const unit = document.getElementById("input-unit").value;
+    const kegiatan = document.getElementById("input-kegiatan").value;
+    const nominal = parseInt(document.getElementById("input-nominal").value);
+
+    if (!unit || !kegiatan || !nominal) {
+      alert("Lengkapi semua field");
+      return;
+    }
+
+    window.dataAnggaran.push({
+      unit,
+      kegiatan,
+      nominal,
+      status: "Menunggu Review Dekan"
+    });
+
+    renderAnggaran();
+  };
+
+  // ============================
+  // WORKFLOW ACTION
+  // ============================
+  window.reviewAnggaran = i => {
+    window.dataAnggaran[i].status = "Disetujui Dekan";
+    renderAnggaran();
+  };
+
+  window.approveAnggaran = i => {
+    window.dataAnggaran[i].status = "Menunggu Pengesahan Rektorat";
+    renderAnggaran();
+  };
+
+  window.sahkanAnggaran = i => {
+    window.dataAnggaran[i].status = "Disahkan Rektorat";
+    renderAnggaran();
+  };
+
+  window.hapusAnggaran = i => {
+    if (confirm("Hapus pengajuan ini?")) {
+      window.dataAnggaran.splice(i, 1);
+      renderAnggaran();
+    }
+  };
+
+  window.cetakAnggaran = i => {
+    const d = window.dataAnggaran[i];
+    alert(`Mencetak proposal:\n\n${d.unit}\n${d.kegiatan}\nRp ${d.nominal.toLocaleString("id-ID")}`);
+  };
+
+  // ============================
+  // MODAL DETAIL
+  // ============================
+  window.detailAnggaran = i => {
+    const d = window.dataAnggaran[i];
+
+    document.getElementById("detail-unit").textContent = d.unit;
+    document.getElementById("detail-kegiatan").textContent = d.kegiatan;
+    document.getElementById("detail-nominal").textContent =
+      "Rp " + d.nominal.toLocaleString("id-ID");
+    document.getElementById("detail-status").textContent = d.status;
+
+    document.getElementById("modal-anggaran").style.display = "flex";
+  };
+
+  document.getElementById("close-modal").onclick = () =>
+    document.getElementById("modal-anggaran").style.display = "none";
+
+  // ============================
+  // UPLOAD XLSX
+  // ============================
+  document.getElementById("upload-anggaran").onchange = () => {
+    const f = document.getElementById("upload-anggaran").files[0];
+    document.getElementById("upload-status").textContent =
+      `File "${f.name}" berhasil diunggah (simulasi).`;
+    document.getElementById("upload-status").style.color = "#16a34a";
+  };
+}
+
+initAnggaran();
+</script>
+
+
+</body>
+</html>

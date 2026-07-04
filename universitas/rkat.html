@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perencanaan Anggaran Tahunan Universitas</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f5f7; color: #1f2933; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #111827; color: #e5e7eb; padding: 20px; }
+    .sidebar-header h2 { margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.85rem; color: #9ca3af; }
+    .menu { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .menu a { text-decoration: none; color: #d1d5db; padding: 8px 10px; border-radius: 6px; }
+    .menu a.active, .menu a:hover { background: #1f2937; color: #fff; }
+
+    .main { flex: 1; padding: 24px 32px; }
+    .topbar h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .caption { font-size: 0.8rem; color: #6b7280; }
+
+    .panel { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+             box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+    .panel-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: baseline; }
+
+    .input { padding: 8px 10px; border-radius: 6px; border: 1px solid #d1d5db; flex: 1; }
+    .select { padding: 8px 10px; border-radius: 6px; border: 1px solid #d1d5db; }
+    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-secondary { background: #6b7280; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-small { background: #4b5563; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .table th, .table td { padding: 6px 6px; border-bottom: 1px solid #e5e7eb; }
+    .table th { background: #f9fafb; font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kpi-card {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+    }
+    .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+    .kpi-value { font-size: 1rem; font-weight: 600; }
+
+    .chart { margin-top: 8px; font-size: 0.8rem; }
+    .chart-row { display: flex; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .chart-label { width: 120px; }
+    .chart-bar-wrap {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+    .chart-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: #e5e7eb;
+      color: #374151;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Universitas</h2>
+        <p>e-Budgeting & Keuangan</p>
+      </div>
+
+      <nav class="menu">
+        <a href="owner.html">Rektor Dashboard</a>
+        <a href="rka_universitas.html" class="active">Rencana Anggaran Tahunan</a>
+        <a href="monitoring_audit.html">Monitoring & Audit Internal</a>
+
+        <div style="margin-top:16px; font-size:0.75rem; text-transform:uppercase; color:#9ca3af;">Modul Operasional</div>
+        <a href="dashboard.html">Dashboard Universitas</a>
+        <a href="pembayaran.html">Pembayaran Mahasiswa</a>
+        <a href="anggaran.html">Anggaran Fakultas/Prodi</a>
+        <a href="pengeluaran.html">Pengeluaran Unit</a>
+        <a href="aset.html">Aset & Penyusutan</a>
+        <a href="penelitian.html">Penelitian & Hibah</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+        <h1>Perencanaan Anggaran Tahunan Universitas</h1>
+        <span class="caption">Target • Proyeksi • Simulasi Surplus/Defisit</span>
+      </header>
+
+      <!-- KPI RKA -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Ringkasan Rencana Anggaran Tahun Berjalan</h2>
+          <span class="caption">Data simulasi universitas</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Target Pendapatan</div>
+            <div id="kpi-target-pendapatan" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Rencana Belanja Operasional</div>
+            <div id="kpi-belanja-operasional" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Rencana Investasi Aset</div>
+            <div id="kpi-investasi-aset" class="kpi-value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Proyeksi Surplus / Defisit</div>
+            <div id="kpi-surplus" class="kpi-value">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM INPUT RKA -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Input Rencana Anggaran per Fakultas</h2>
+          <span class="caption">Simulasi RKA per unit</span>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-bottom:10px;">
+          <select id="input-fakultas" class="select">
+            <option value="">Pilih Fakultas</option>
+            <option>FST</option>
+            <option>FEB</option>
+            <option>FISIP</option>
+            <option>FT</option>
+            <option>FK</option>
+          </select>
+          <input id="input-pendapatan" class="input" placeholder="Target Pendapatan (Rp)">
+          <input id="input-operasional" class="input" placeholder="Belanja Operasional (Rp)">
+          <input id="input-investasi" class="input" placeholder="Investasi Aset (Rp)">
+          <button id="btn-tambah" class="btn-primary">Tambah / Update</button>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center;">
+          <label class="btn-secondary">
+            Unggah RKA (XLSX)
+            <input type="file" id="upload-rka" accept=".xlsx" style="display:none;">
+          </label>
+          <span id="upload-status" class="caption"></span>
+        </div>
+      </section>
+
+      <!-- TABEL & CHART -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Rencana Anggaran per Fakultas</h2>
+          <span class="caption">Pendapatan • Belanja • Surplus/Defisit</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1.2fr; gap:16px;">
+          <div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Fakultas</th>
+                  <th>Target Pendapatan</th>
+                  <th>Belanja Operasional</th>
+                  <th>Investasi Aset</th>
+                  <th>Surplus / Defisit</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="table-rka"></tbody>
+            </table>
+          </div>
+
+          <div>
+            <h4 style="font-size:0.85rem; margin-bottom:4px;">Proporsi Belanja per Fakultas</h4>
+            <div id="chart-belanja" class="chart"></div>
+
+            <h4 style="font-size:0.85rem; margin:10px 0 4px;">Status Surplus / Defisit</h4>
+            <div id="chart-surplus" class="chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATATAN & SIMULASI -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Catatan & Simulasi Kebijakan</h2>
+          <span class="caption">Statis, untuk kebutuhan presentasi</span>
+        </div>
+        <ul style="font-size:0.8rem; margin-left:16px; line-height:1.5;">
+          <li>Jika target pendapatan tidak tercapai 100%, prioritas pemotongan dialokasikan pada belanja operasional non-esensial.</li>
+          <li>Investasi aset difokuskan pada laboratorium dan infrastruktur digital (simulasi).</li>
+          <li>Fakultas dengan defisit berulang akan diminta menyusun rencana efisiensi (simulasi).</li>
+          <li>RKA ini menjadi dasar penetapan pagu anggaran dan monitoring realisasi sepanjang tahun.</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function initRKA() {
+      // ============================
+      // DATA DUMMY
+      // ============================
+      window.dataRKA = [
+        { fakultas: "FST", pendapatan: 1300000000, operasional: 800000000, investasi: 250000000 },
+        { fakultas: "FEB", pendapatan: 1000000000, operasional: 650000000, investasi: 150000000 },
+        { fakultas: "FISIP", pendapatan: 750000000, operasional: 500000000, investasi: 100000000 },
+        { fakultas: "FT", pendapatan: 1150000000, operasional: 780000000, investasi: 220000000 },
+        { fakultas: "FK", pendapatan: 1050000000, operasional: 720000000, investasi: 200000000 }
+      ];
+
+      const tbody = document.getElementById("table-rka");
+      const chartBelanja = document.getElementById("chart-belanja");
+      const chartSurplus = document.getElementById("chart-surplus");
+
+      // ============================
+      // RENDER
+      // ============================
+      function renderRKA() {
+        tbody.innerHTML = "";
+        chartBelanja.innerHTML = "";
+        chartSurplus.innerHTML = "";
+
+        let totalPendapatan = 0;
+        let totalOperasional = 0;
+        let totalInvestasi = 0;
+
+        window.dataRKA.forEach((d, i) => {
+          const surplus = d.pendapatan - (d.operasional + d.investasi);
+          totalPendapatan += d.pendapatan;
+          totalOperasional += d.operasional;
+          totalInvestasi += d.investasi;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${d.fakultas}</td>
+            <td>Rp ${d.pendapatan.toLocaleString("id-ID")}</td>
+            <td>Rp ${d.operasional.toLocaleString("id-ID")}</td>
+            <td>Rp ${d.investasi.toLocaleString("id-ID")}</td>
+            <td style="color:${surplus >= 0 ? "#16a34a" : "#dc2626"};">
+              Rp ${surplus.toLocaleString("id-ID")}
+            </td>
+            <td>
+              <button class="btn-small" onclick="editRKA(${i})">Edit</button>
+              <button class="btn-small" onclick="hapusRKA(${i})" style="background:#dc2626;">Hapus</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        // KPI
+        const totalSurplus = totalPendapatan - (totalOperasional + totalInvestasi);
+        document.getElementById("kpi-target-pendapatan").textContent =
+          "Rp " + totalPendapatan.toLocaleString("id-ID");
+        document.getElementById("kpi-belanja-operasional").textContent =
+          "Rp " + totalOperasional.toLocaleString("id-ID");
+        document.getElementById("kpi-investasi-aset").textContent =
+          "Rp " + totalInvestasi.toLocaleString("id-ID");
+        document.getElementById("kpi-surplus").textContent =
+          "Rp " + totalSurplus.toLocaleString("id-ID");
+
+        // Chart belanja (operasional + investasi)
+        const totalBelanjaAll = window.dataRKA.reduce(
+          (a, b) => a + b.operasional + b.investasi,
+          0
+        );
+
+        window.dataRKA.forEach(d => {
+          const belanja = d.operasional + d.investasi;
+          const persen = Math.round((belanja / totalBelanjaAll) * 100);
+
+          const row = document.createElement("div");
+          row.className = "chart-row";
+          row.innerHTML = `
+            <div class="chart-label">${d.fakultas}</div>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="width:${persen}%;"></div>
+            </div>
+            <div style="width:40px; text-align:right;">${persen}%</div>
+          `;
+          chartBelanja.appendChild(row);
+        });
+
+        // Chart surplus / defisit
+        window.dataRKA.forEach(d => {
+          const surplus = d.pendapatan - (d.operasional + d.investasi);
+          const row = document.createElement("div");
+          row.className = "chart-row";
+
+          const isSurplus = surplus >= 0;
+          const persen = Math.min(100, Math.round(Math.abs(surplus) / d.pendapatan * 100));
+
+          row.innerHTML = `
+            <div class="chart-label">${d.fakultas}</div>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="width:${persen}%; background:${isSurplus ? "#16a34a" : "#dc2626"};"></div>
+            </div>
+            <div style="width:60px; text-align:right; color:${isSurplus ? "#16a34a" : "#dc2626"};">
+              ${isSurplus ? "Surplus" : "Defisit"}
+            </div>
+          `;
+          chartSurplus.appendChild(row);
+        });
+      }
+
+      renderRKA();
+
+      // ============================
+      // INPUT / UPDATE
+      // ============================
+      document.getElementById("btn-tambah").onclick = () => {
+        const fakultas = document.getElementById("input-fakultas").value;
+        const pendapatan = parseInt(document.getElementById("input-pendapatan").value);
+        const operasional = parseInt(document.getElementById("input-operasional").value);
+        const investasi = parseInt(document.getElementById("input-investasi").value);
+
+        if (!fakultas || !pendapatan || !operasional || !investasi) {
+          alert("Lengkapi semua field.");
+          return;
+        }
+
+        const idx = window.dataRKA.findIndex(d => d.fakultas === fakultas);
+        if (idx >= 0) {
+          window.dataRKA[idx] = { fakultas, pendapatan, operasional, investasi };
+        } else {
+          window.dataRKA.push({ fakultas, pendapatan, operasional, investasi });
+        }
+
+        renderRKA();
+      };
+
+      // ============================
+      // EDIT / HAPUS
+      // ============================
+      window.editRKA = i => {
+        const d = window.dataRKA[i];
+        document.getElementById("input-fakultas").value = d.fakultas;
+        document.getElementById("input-pendapatan").value = d.pendapatan;
+        document.getElementById("input-operasional").value = d.operasional;
+        document.getElementById("input-investasi").value = d.investasi;
+      };
+
+      window.hapusRKA = i => {
+        if (confirm("Hapus rencana anggaran fakultas ini?")) {
+          window.dataRKA.splice(i, 1);
+          renderRKA();
+        }
+      };
+
+      // ============================
+      // UPLOAD RKA (SIMULASI)
+      // ============================
+      document.getElementById("upload-rka").onchange = () => {
+        const f = document.getElementById("upload-rka").files[0];
+        document.getElementById("upload-status").textContent =
+          `File RKA "${f.name}" siap diproses (simulasi).`;
+        document.getElementById("upload-status").style.color = "#16a34a";
+      };
+    }
+
+    initRKA();
+  </script>
+
+</body>
+</html>
